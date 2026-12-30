@@ -4,6 +4,7 @@ import { DAYS } from '@/content/days/index.js'
 const KEY = 'english-java:v1'
 export const PASS = 0.8
 
+// Mini interview'lar ham shu yerda: kaliti i5, i10, i15, faqat spoke ishlatiladi.
 // { [day]: { ex: { [id]: true }, quiz: eng yaxshi ball, spoke: true } }
 const state = reactive(readGuest())
 let cloud = null // akkauntga kirilganda: { save, receive }
@@ -84,6 +85,7 @@ function update(n, patch) {
 export const isDone = (n, id) => !!state[n]?.ex?.[id]
 export const markDone = (n, id) => isDone(n, id) || update(n, { ex: { [id]: true } })
 export const saveQuiz = (n, score) => score > (state[n]?.quiz || 0) && update(n, { quiz: score })
+export const isSpoken = (n) => !!state[n]?.spoke
 export const setSpoke = (n, v) => update(n, { spoke: v })
 
 export function stats(d) {

@@ -1,50 +1,18 @@
 <script setup>
-import { onBeforeUnmount, ref } from 'vue'
+import { ref } from 'vue'
 import { speak } from '@/lib/text.js'
 import { setSpoke } from '@/lib/progress.js'
+import { useRecorder } from '@/lib/voice.js'
+import FollowUp from './FollowUp.vue'
 
-const props = defineProps({ item: Object, day: Number, spoke: Boolean })
+const props = defineProps({ item: Object, follow: Array, day: Number, spoke: Boolean })
 const showTemplate = ref(true)
-const recording = ref(false)
-const url = ref('')
-const error = ref('')
-let rec = null
-let gone = false
-
-const stopTracks = (stream) => stream.getTracks().forEach((t) => t.stop())
-
-async function toggle() {
-  if (recording.value) return rec.stop()
-  error.value = ''
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-    if (gone) return stopTracks(stream)
-    const parts = []
-    rec = new MediaRecorder(stream)
-    rec.ondataavailable = (e) => parts.push(e.data)
-    rec.onstop = () => {
-      stopTracks(stream)
-      recording.value = false
-      if (gone) return
-      if (url.value) URL.revokeObjectURL(url.value)
-      url.value = URL.createObjectURL(new Blob(parts, { type: rec.mimeType }))
-    }
-    rec.start()
-    recording.value = true
-  } catch {
-    error.value = "Mikrofon ochilmadi. Brauzerda ruxsat bering yoki yozmasdan, ovoz chiqarib ayting."
-  }
-}
-onBeforeUnmount(() => {
-  gone = true
-  if (recording.value) rec.stop()
-  if (url.value) URL.revokeObjectURL(url.value)
-})
+const { recording, url, error, toggle } = useRecorder()
 </script>
 
 <template>
   <section class="card">
-    <h2>Suhbat savoli</h2>
+    <h2>3. Suhbat savoli</h2>
     <p class="sentence" lang="en">{{ item.question }} <button class="icon" aria-label="Savolni tinglash" @click="speak(item.question)">🔊</button></p>
     <p class="muted">{{ item.uz }}</p>
     <p v-if="showTemplate" class="template" lang="en">{{ item.template }}</p>
@@ -57,5 +25,10 @@ onBeforeUnmount(() => {
     <audio v-if="url" :src="url" controls></audio>
     <p v-if="error" class="bad" role="alert">{{ error }}</p>
     <label class="option"><input type="checkbox" :checked="spoke" @change="setSpoke(props.day, $event.target.checked)" /> Namunaga qaramasdan ayta oldim</label>
+
+    <template v-if="follow">
+      <p>Interview'da suhbat shu yerda tugamaydi. Savolni eshiting va darrov javob bering.</p>
+      <FollowUp v-for="(f, k) in follow" :key="f.q" :item="f" :index="k" />
+    </template>
   </section>
 </template>

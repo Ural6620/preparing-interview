@@ -2,11 +2,14 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getDay } from '@/content/days/index.js'
+import { SPEAKING } from '@/content/speaking.js'
 import { stats } from '@/lib/progress.js'
 import { md, speak } from '@/lib/text.js'
 import EnLine from '@/components/EnLine.vue'
 import ExerciseCard from '@/components/ExerciseCard.vue'
 import QuizBlock from '@/components/QuizBlock.vue'
+import QuickDrill from '@/components/QuickDrill.vue'
+import ShadowBlock from '@/components/ShadowBlock.vue'
 import SpeakCard from '@/components/SpeakCard.vue'
 
 const TABS = [
@@ -14,12 +17,14 @@ const TABS = [
   ['examples', 'Misollar'],
   ['exercises', 'Mashqlar'],
   ['quiz', 'Test'],
+  ['speaking', 'Gapirish'],
 ]
 const route = useRoute()
 const router = useRouter()
 const showUz = ref(false)
 
 const d = computed(() => getDay(Number(route.params.n)))
+const sp = computed(() => SPEAKING[d.value.day])
 const s = computed(() => d.value && stats(d.value))
 const next = computed(() => getDay(Number(route.params.n) + 1))
 const tab = computed(() => (TABS.some(([k]) => k === route.query.tab) ? route.query.tab : 'theory'))
@@ -87,9 +92,15 @@ watch(() => route.params.n, () => (showUz.value = false))
       <ExerciseCard v-for="(e, i) in d.exercises" :key="e.id" :ex="e" :day="d.day" :index="i" />
     </template>
 
-    <template v-else>
+    <template v-else-if="tab === 'quiz'">
       <QuizBlock :quiz="d.quiz" :day="d.day" />
-      <SpeakCard :item="d.speaking" :day="d.day" :spoke="s.spoke" />
+    </template>
+
+    <template v-else>
+      <ShadowBlock :lines="d.reading" />
+      <QuickDrill v-if="sp" :items="sp.drill" />
+      <SpeakCard :item="d.speaking" :follow="sp?.follow" :day="d.day" :spoke="s.spoke" />
+      <p class="muted small">Nutqni matnga brauzer aylantiradi (Chrome buning uchun ovozni Google serveriga yuboradi). U ba'zan to'g'ri aytilgan so'zni ham xato eshitadi, shuning uchun bu natija dars bahosiga kirmaydi.</p>
       <section class="card">
         <h2>{{ s.completed ? 'Dars tugadi' : 'Darsni tugatish uchun' }}</h2>
         <p :class="{ ok: s.exOk }">{{ s.exOk ? '✓' : '○' }} Mashqlar: {{ s.ex }}/{{ d.exercises.length }} (kamida 80%)</p>

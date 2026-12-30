@@ -76,3 +76,7 @@ legend + * { clear: both; }
 .template { background: var(--soft); border-radius: 9px; padding: 12px 14px; }
 audio { display: block; width: 100%; margin: 8px 0; }
 @media (max-width: 420px) { .tabs button { padding: 10px 8px; } }
+.miss { color: var(--bad); text-decoration: underline; }
+.timer { font-size: 2.4rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.follow { border-top: 1px solid var(--border); margin-top: 12px; }
+summary { cursor: pointer; }

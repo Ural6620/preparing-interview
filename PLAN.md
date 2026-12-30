@@ -8,12 +8,15 @@
 
 | Vaqt | Bo'lim | Nima bo'ladi |
 |---|---|---|
-| 20 daq | **Nazariya** | Grammatika (o'zbekcha), shu zamonda yozilgan Java matni (inglizcha), lug'at |
+| 15 daq | **Nazariya** | Grammatika (o'zbekcha), shu zamonda yozilgan Java matni (inglizcha), lug'at |
 | 10 daq | **Misollar** | Java kodi, natijasi va inglizcha izohi |
 | 15 daq | **Mashqlar** | 10 ta: bo'sh joy, gap tuzish, tarjima, kod. 1-mashq oldingi kunni takrorlaydi |
-| 15 daq | **Test va suhbat** | 6 ta test va bitta interview savoliga ovoz chiqarib javob |
+| 5 daq | **Test** | 6 ta test |
+| 15 daq | **Gapirish** | Eshitib takrorlash, tez javob, interview savoli va 2 ta qo'shimcha savol |
 
 **Dars tugaydi:** mashqlarning 80% i, testning 80% i va suhbat savoliga javob bo'lganda. Kun qolib ketsa, to'xtagan darsdan davom etiladi.
+
+**Har 5 kunda:** mini interview. 5 ta savol, har biriga 1 daqiqa. Birinchi savol doim bir xil, shunda eski va yangi yozuvni solishtirish mumkin.
 
 ## Dars yozish qoidalari
 

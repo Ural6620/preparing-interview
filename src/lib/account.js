@@ -1,5 +1,6 @@
 import { reactive } from 'vue'
 import { attachCloud, detachCloud } from './progress.js'
+import { adoptSessions } from './recordings.js'
 
 const HINT = 'english-java:signed-in'
 const hint = {
@@ -65,7 +66,8 @@ function onUser(user) {
   unsubscribe = null
   detachCloud()
   hint.set(!!user)
-  account.user = user && { name: user.displayName || user.email, photo: user.photoURL }
+  if (user) adoptSessions(user.uid)
+  account.user = user && { uid: user.uid, name: user.displayName || user.email, photo: user.photoURL }
   if (!user) return (account.loading = false)
 
   const ref = sdk.doc(fb.db, 'users', user.uid)

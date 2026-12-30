@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { DAYS } from '@/content/days/index.js'
 import { account, login } from '@/lib/account.js'
-import { currentDay, stats } from '@/lib/progress.js'
+import { currentDay, isSpoken, stats } from '@/lib/progress.js'
 
 const next = computed(currentDay)
 const done = computed(() => DAYS.filter((d) => stats(d).completed).length)
@@ -24,7 +24,8 @@ const done = computed(() => DAYS.filter((d) => stats(d).completed).length)
     <button class="btn" :disabled="account.busy" @click="login">Google bilan kirish</button>
   </section>
 
-  <RouterLink v-for="d in DAYS" :key="d.day" :to="`/day/${d.day}`" class="card row">
+  <template v-for="d in DAYS" :key="d.day">
+  <RouterLink :to="`/day/${d.day}`" class="card row">
     <span class="num" :class="{ ok: stats(d).completed }">{{ stats(d).completed ? '✓' : d.day }}</span>
     <span class="grow">
       <b>{{ d.english }}</b>
@@ -32,4 +33,12 @@ const done = computed(() => DAYS.filter((d) => stats(d).completed).length)
     </span>
     <span class="muted small">{{ stats(d).ex }}/{{ d.exercises.length }} mashq</span>
   </RouterLink>
+  <RouterLink v-if="d.day % 5 === 0" :to="`/interview/${d.day}`" class="card row">
+    <span class="num" :class="{ ok: isSpoken(`i${d.day}`) }">{{ isSpoken(`i${d.day}`) ? '✓' : '🎙' }}</span>
+    <span class="grow">
+      <b>Mini interview</b>
+      <span class="muted block">1–{{ d.day }}-kun savollari, 5 daqiqa</span>
+    </span>
+  </RouterLink>
+  </template>
 </template>
