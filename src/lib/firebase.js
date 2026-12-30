@@ -1,48 +1,38 @@
 import { initializeApp } from 'firebase/app'
 import { getAuth, GoogleAuthProvider } from 'firebase/auth'
-import {
-  initializeFirestore,
-  persistentLocalCache,
-  persistentMultipleTabManager,
-} from 'firebase/firestore'
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore'
 
+const env = import.meta.env
 const envConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  apiKey: env.VITE_FIREBASE_API_KEY,
+  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: env.VITE_FIREBASE_APP_ID,
 }
 
-const isComplete = (c) => Boolean(c?.apiKey && c?.projectId && c?.appId)
-
-// 1) .env.local (local dev)  2) Firebase Hosting serves the project's config at this URL,
-// so a deployed site needs no env vars at all.  3) Neither → "local mode" (no login,
-// progress kept in this browser only).
+// Lokal ishda sozlama .env.local dan, Firebase Hosting'da esa shu manzildan olinadi.
 async function loadConfig() {
-  if (isComplete(envConfig)) return envConfig
-  try {
-    const res = await fetch('/__/firebase/init.json')
-    if (!res.headers.get('content-type')?.includes('json')) return null // dev server SPA fallback
-    const c = await res.json()
-    return isComplete(c) ? c : null
-  } catch {
-    return null
+  if (envConfig.apiKey) return envConfig
+  const res = await fetch('/__/firebase/init.json')
+  if (!res.headers.get('content-type')?.includes('json')) return null
+  return res.json()
+}
+
+// Sozlama topilmasa null: sayt loginsiz ishlayveradi.
+export async function connect() {
+  const config = await loadConfig()
+  if (!config) return null
+  const app = initializeApp(config)
+  const provider = new GoogleAuthProvider()
+  provider.setCustomParameters({ prompt: 'select_account' })
+  return {
+    auth: getAuth(app),
+    provider,
+    // Internet uzilsa ham progress yo'qolmaydi, aloqa tiklanganda yuboriladi
+    db: initializeFirestore(app, {
+      localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
+    }),
   }
 }
-
-const config = await loadConfig()
-
-export const firebaseEnabled = Boolean(config)
-
-export const app = config ? initializeApp(config) : null
-export const auth = app ? getAuth(app) : null
-// Persistent cache: the app keeps working offline on the phone and syncs when back online.
-export const db = app
-  ? initializeFirestore(app, {
-      localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
-    })
-  : null
-export const googleProvider = app ? new GoogleAuthProvider() : null
-googleProvider?.setCustomParameters({ prompt: 'select_account' })

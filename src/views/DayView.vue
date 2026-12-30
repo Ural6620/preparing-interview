@@ -1,189 +1,104 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { useRoute, RouterLink } from 'vue-router'
-import { getDay, getWeek, phrasesForWeek, TOTAL_DAYS } from '@/lib/plan'
-import { dayInfo } from '@/lib/curriculum'
-import { useProgressStore } from '@/stores/progress'
-import TaskList from '@/components/TaskList.vue'
-import DayMaterials from '@/components/DayMaterials.vue'
-import DailyDrill from '@/components/DailyDrill.vue'
-import SpeakButton from '@/components/SpeakButton.vue'
-import AppIcon from '@/components/AppIcon.vue'
+import { useRoute, useRouter } from 'vue-router'
+import { getDay } from '@/content/days/index.js'
+import { stats } from '@/lib/progress.js'
+import { md, speak } from '@/lib/text.js'
+import EnLine from '@/components/EnLine.vue'
+import ExerciseCard from '@/components/ExerciseCard.vue'
+import QuizBlock from '@/components/QuizBlock.vue'
+import SpeakCard from '@/components/SpeakCard.vue'
 
+const TABS = [
+  ['theory', 'Nazariya'],
+  ['examples', 'Misollar'],
+  ['exercises', 'Mashqlar'],
+  ['quiz', 'Test'],
+]
 const route = useRoute()
-const progress = useProgressStore()
+const router = useRouter()
+const showUz = ref(false)
 
-const n = computed(() => Math.min(Math.max(Number(route.params.n) || 1, 1), TOTAL_DAYS))
-const day = computed(() => getDay(n.value))
-const week = computed(() => getWeek(day.value.week))
-const info = computed(() => dayInfo(n.value))
-const dp = computed(() => progress.dayProgress(n.value))
-const phrases = computed(() => phrasesForWeek(day.value.week))
-const ownPhrases = computed(() => week.value.phrases.length > 0)
+const d = computed(() => getDay(Number(route.params.n)))
+const s = computed(() => d.value && stats(d.value))
+const next = computed(() => getDay(Number(route.params.n) + 1))
+const tab = computed(() => (TABS.some(([k]) => k === route.query.tab) ? route.query.tab : 'theory'))
+const nextTab = computed(() => TABS[TABS.findIndex(([k]) => k === tab.value) + 1])
 
-// Day note (saved after typing stops)
-const note = ref('')
-const editing = ref(false)
-let timer
-watch(
-  () => [n.value, progress.data.dayNotes[`d${n.value}`]],
-  ([, v], old) => {
-    // don't overwrite what the user is typing with a (slightly older) synced value
-    if (!editing.value || old?.[0] !== n.value) note.value = v || ''
-  },
-  { immediate: true },
-)
-function onNote() {
-  clearTimeout(timer)
-  const dayAt = n.value
-  const text = note.value
-  timer = setTimeout(() => progress.setDayNote(dayAt, text), 700)
+function go(k) {
+  router.replace({ query: { tab: k } })
+  window.scrollTo({ top: 0 })
 }
+watch(() => route.params.n, () => (showUz.value = false))
 </script>
 
 <template>
-  <div v-if="day" class="page">
-    <div class="day-nav">
-      <RouterLink v-if="n > 1" :to="`/day/${n - 1}`" class="btn icon sm" title="Oldingi kun">
-        <AppIcon name="chevronLeft" :size="18" />
-      </RouterLink>
-      <span v-else class="btn icon sm" style="visibility: hidden" />
-      <div class="center">
-        <p class="eyebrow">{{ week.number }}-hafta · {{ week.title }}</p>
-        <h1>Kun {{ n }}</h1>
-        <p v-if="info" class="area">
-          {{ info.area.icon }} {{ info.area.title }}: <b>{{ info.unit.title }}</b>
-          <span v-if="info.round > 1" class="muted small"> · {{ info.round }}-aylana</span>
-        </p>
-        <p v-if="progress.dayLabel(n)" class="small muted date">
-          {{ progress.isDayComplete(n) ? 'Tugatilgan: ' : '' }}{{ progress.dayLabel(n) }}
-        </p>
-      </div>
-      <RouterLink
-        v-if="n < TOTAL_DAYS"
-        :to="`/day/${n + 1}`"
-        class="btn icon sm"
-        title="Keyingi kun"
-      >
-        <AppIcon name="chevronRight" :size="18" />
-      </RouterLink>
-      <span v-else class="btn icon sm" style="visibility: hidden" />
-    </div>
+  <p v-if="!d">Bunday dars hali yo'q. <RouterLink to="/">Bosh sahifa</RouterLink></p>
+  <div v-else :key="d.day">
+    <p class="muted">{{ d.day }}-kun · Java: {{ d.java }}</p>
+    <h1>{{ d.english }}</h1>
+    <p>{{ d.goal }}</p>
 
-    <div class="card summary">
-      <div class="row">
-        <span class="chip" :class="dp.done === dp.total ? 'success' : 'accent'">
-          {{ dp.done === dp.total ? 'Bajarildi ✓' : `${dp.done}/${dp.total} bajarildi` }}
-        </span>
-        <span v-if="n === progress.currentDay" class="chip warn">Hozirgi kun</span>
-        <span v-else-if="progress.isLocked(n)" class="chip">🔒 Yopiq</span>
-        <span class="muted small">{{ week.month }}</span>
-      </div>
-      <div class="bar">
-        <span :style="{ width: (dp.total ? (dp.done / dp.total) * 100 : 0) + '%' }" />
-      </div>
-      <div v-if="week.focus.length" class="row focus">
-        <span v-for="f in week.focus" :key="f.label" class="chip">
-          <b v-if="f.label">{{ f.label }}:</b> {{ f.value }}
-        </span>
-      </div>
-    </div>
+    <nav class="tabs" aria-label="Dars bo'limlari">
+      <button v-for="[k, name] in TABS" :key="k" :class="{ active: tab === k }" :aria-current="tab === k ? 'page' : undefined" @click="go(k)">
+        {{ name }}
+      </button>
+    </nav>
 
-    <TaskList :day="n" />
+    <template v-if="tab === 'theory'">
+      <section class="card">
+        <h2>1. Grammatika</h2>
+        <template v-for="g in d.grammar" :key="g.title">
+          <h3>{{ g.title }}</h3>
+          <div class="md" v-html="md(g.body)"></div>
+        </template>
+      </section>
+      <section class="card">
+        <h2>2. Java: {{ d.java }}</h2>
+        <p class="muted">Avval inglizchasini o'qing. Bugungi grammatika qalin yozilgan.</p>
+        <button class="btn" @click="showUz = !showUz">{{ showUz ? 'Tarjimani yashirish' : "Tarjimani ko'rsatish" }}</button>
+        <EnLine v-for="(l, i) in d.reading" :key="i" :line="l" :show-uz="showUz" />
+      </section>
+      <section class="card">
+        <h2>3. Lug'at</h2>
+        <ul class="vocab">
+          <li v-for="[en, uz] in d.vocab" :key="en">
+            <button class="icon" :aria-label="`${en}: tinglash`" @click="speak(en)">🔊</button>
+            <b lang="en">{{ en }}</b> <span class="muted">{{ uz }}</span>
+          </li>
+        </ul>
+      </section>
+    </template>
 
-    <DailyDrill :day="n" />
+    <template v-else-if="tab === 'examples'">
+      <button class="btn" @click="showUz = !showUz">{{ showUz ? 'Tarjimani yashirish' : "Tarjimani ko'rsatish" }}</button>
+      <section v-for="e in d.examples" :key="e.title" class="card">
+        <h2>{{ e.title }}</h2>
+        <p class="muted small">{{ e.file }}</p>
+        <pre><code>{{ e.code }}</code></pre>
+        <template v-if="e.output"><p class="muted small">Natija</p><pre class="out"><code>{{ e.output }}</code></pre></template>
+        <template v-if="e.crash"><p class="muted small">Dastur xatosi</p><pre class="err"><code>{{ e.crash }}</code></pre></template>
+        <template v-if="e.error"><p class="muted small">Kompilyator xatosi</p><pre class="err"><code>{{ e.error }}</code></pre></template>
+        <EnLine v-for="(l, i) in e.lines" :key="i" :line="l" :show-uz="showUz" />
+      </section>
+    </template>
 
-    <DayMaterials :day="n" />
+    <template v-else-if="tab === 'exercises'">
+      <ExerciseCard v-for="(e, i) in d.exercises" :key="e.id" :ex="e" :day="d.day" :index="i" />
+    </template>
 
-    <section class="card">
-      <div class="row">
-        <h3>{{ ownPhrases ? 'Haftaning iboralari' : 'Barcha iboralar — takrorlash' }}</h3>
-        <span class="spacer" />
-        <RouterLink
-          :to="{ path: '/phrases', query: { week: week.phraseWeek, tab: 'cards' } }"
-          class="btn sm"
-        >
-          Flashcards →
-        </RouterLink>
-      </div>
-      <ul class="phrases">
-        <li v-for="p in phrases.slice(0, ownPhrases ? 99 : 8)" :key="p.en">
-          <SpeakButton :text="p.en" />
-          <div>
-            <div>{{ p.en }}</div>
-            <small class="muted">{{ p.uz }}</small>
-          </div>
-        </li>
-      </ul>
-    </section>
+    <template v-else>
+      <QuizBlock :quiz="d.quiz" :day="d.day" />
+      <SpeakCard :item="d.speaking" :day="d.day" :spoke="s.spoke" />
+      <section class="card">
+        <h2>{{ s.completed ? 'Dars tugadi' : 'Darsni tugatish uchun' }}</h2>
+        <p :class="{ ok: s.exOk }">{{ s.exOk ? '✓' : '○' }} Mashqlar: {{ s.ex }}/{{ d.exercises.length }} (kamida 80%)</p>
+        <p :class="{ ok: s.quizOk }">{{ s.quizOk ? '✓' : '○' }} Test, eng yaxshi natija: {{ s.quiz }}/{{ d.quiz.length }} (kamida 80%)</p>
+        <p :class="{ ok: s.spoke }">{{ s.spoke ? '✓' : '○' }} Suhbat savoliga javob</p>
+        <RouterLink v-if="s.completed" class="btn primary" :to="next ? `/day/${next.day}` : '/'">{{ next ? 'Keyingi kun' : 'Bosh sahifa' }}</RouterLink>
+      </section>
+    </template>
 
-    <section v-if="week.questions.length" class="card">
-      <h3>Tayyorlanadigan savollar</h3>
-      <ul class="phrases">
-        <li v-for="q in week.questions" :key="q.q">
-          <SpeakButton :text="q.q" />
-          <div>
-            <div>{{ q.q }}</div>
-            <small class="muted">{{ q.source }}</small>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h3>Kun eslatmasi</h3>
-      <textarea
-        v-model="note"
-        class="input"
-        placeholder="Bugun nimani o'rgandim, nima qiyin bo'ldi, qaysi so'zlarni bilmadim…"
-        @input="onNote"
-        @focus="editing = true"
-        @blur="editing = false"
-      />
-    </section>
+    <button v-if="nextTab" class="btn primary" @click="go(nextTab[0])">{{ nextTab[1] }}ga o'tish</button>
   </div>
 </template>
-
-<style scoped>
-.day-nav {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.day-nav .center {
-  flex: 1;
-  text-align: center;
-  min-width: 0;
-}
-.day-nav .area {
-  margin: 2px 0 0;
-}
-.day-nav h1 {
-  margin: 0;
-}
-.day-nav .date {
-  margin: 2px 0 0;
-}
-.summary {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.focus .chip {
-  display: inline-block;
-  white-space: normal;
-}
-.phrases {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.phrases li {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-}
-</style>
