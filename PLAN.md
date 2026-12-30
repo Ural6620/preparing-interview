@@ -2,7 +2,7 @@
 
 **Asosiy maqsad:** inglizcha erkinroq gapirib, Java/Spring backend interview'dan o'tish.
 **Usul:** har kuni bitta ingliz tili mavzusi. Java darsi ham shu grammatikada yoziladi, shunda bitta matn ikkalasini o'rgatadi.
-**Hajm:** kuniga 1 soat. 15 ta dars tayyor, keyingilari natijaga qarab yoziladi.
+**Hajm:** kuniga 1 soat. 35 ta dars tayyor, keyingilari natijaga qarab yoziladi.
 
 ## Bitta dars (1 soat)
 
@@ -45,9 +45,29 @@
 | 13 | Passive Voice | HashMap | How does a HashMap work? |
 | 14 | Shart gaplar (if … will) | Interfeys, polimorfizm | Why do we use interfaces? |
 | 15 | to + fe'l va -ing | Dependency Injection | What is dependency injection, and why do we use it? |
+| 16 | because / so / although | String, `==` va `equals` | Why is String immutable in Java? |
+| 17 | already / yet / still / no longer | Stack, heap, Garbage Collector | What is the difference between the stack and the heap? |
+| 18 | while / both / neither / unlike | Abstract klass va interfeys | What is the difference between an abstract class and an interface? |
+| 19 | before / after + -ing, finally | Lambda va Stream API | What is the Stream API, and how do you use it? |
+| 20 | Ikkinchi shart (if … would) | Thread'lar, race condition | What would you do if two threads changed the same data? |
+| 21 | have to / don't have to / be allowed to | `static` va `final` | What is the difference between static and final? |
+| 22 | much / many / a few / no / each | `Set`, `equals` va `hashCode` | Why do we override equals and hashCode together? |
+| 23 | make / let / help / allow | Checked va unchecked exception | What is the difference between checked and unchecked exceptions? |
+| 24 | used to | Generics | What are generics, and why do we use them? |
+| 25 | might / may / must be / can't be | `Optional` | What is Optional, and when do you use it? |
+| 26 | the same as / different from / like / itself | Pass by value, `int` va `Integer` | Is Java pass by value or pass by reference? |
+| 27 | one / another / the other / others | Overloading va overriding | What is the difference between overloading and overriding? |
+| 28 | by + -ing / so that / in order to | `Comparable` va `Comparator` | What is the difference between Comparable and Comparator? |
+| 29 | too / enough / so … that | Big O va kolleksiya tanlash | When do you use an ArrayList, and when a LinkedList? |
+| 30 | should have + V3 | SOLID tamoyillari | Can you explain the SOLID principles? |
+| 31 | Artikllar: a / an / the | `enum` va `record` | What is a record in Java, and when do you use it? |
+| 32 | in my opinion / it depends on / prefer / would rather | Singleton, Builder, Factory | Which design patterns do you know, and which one do you prefer? |
+| 33 | Past Perfect (had + V3) | `volatile` va deadlock | What is a deadlock, and how can you avoid it? |
+| 34 | as soon as / when / until / by the time | `CompletableFuture` | What is CompletableFuture, and why do we use it? |
+| 35 | in / on / at / by / until / ago | `java.time` | How do you work with dates and time in Java? |
 
 ## Keyin
 
-Darslar o'tilgach, qaraymiz: qaysi mashqlar qiyin bo'ldi, matn osonmi yoki qiyinmi, 1 soatga sig'dimi. Davomi shunga qarab yoziladi: Spring Boot (REST controller, JPA, tranzaksiya), Stream API, ko'p oqimlilik.
+Darslar o'tilgach, qaraymiz: qaysi mashqlar qiyin bo'ldi, matn osonmi yoki qiyinmi, 1 soatga sig'dimi. Davomi shunga qarab yoziladi: Spring Boot (birinchi ilova, REST controller, JPA, tranzaksiya, test yozish).
 
 Progress Google akkauntda saqlanadi. SQL uchun SQL Expert sayti ishlatiladi. Java kodini saytning o'zida ishga tushirish hozircha yo'q.

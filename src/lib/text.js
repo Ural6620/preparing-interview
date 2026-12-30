@@ -17,6 +17,7 @@ export function normalize(s) {
     .replace(/'re\b/g, ' are')
     .replace(/'ve\b/g, ' have')
     .replace(/'ll\b/g, ' will')
+    .replace(/'d\b/g, ' would')
     .replace(/\b(it|he|she|that|there|what|who|where)'s\b/g, '$1 is')
     .replace(/[.,!?;:"“”]/g, ' ')
     .replace(/\s+/g, ' ')

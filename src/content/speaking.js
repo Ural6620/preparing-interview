@@ -211,4 +211,284 @@ export const SPEAKING = {
       { q: 'What does Spring do for us?', uz: 'Spring biz uchun nima qiladi?', start: 'Spring creates the objects and …' },
     ],
   },
+  16: {
+    drill: [
+      ["Men Java o'rganyapman, chunki u mashhur.", 'I am learning Java because it is popular.'],
+      ["U o'zgarmaydi, shuning uchun xavfsiz.", "It doesn't change, so it is safe."],
+      ['Shuning uchun biz equals ishlatamiz.', "That's why we use equals."],
+      ["Oddiy bo'lsa ham, u sekin.", 'Although it is simple, it is slow.'],
+      ['Dastur null tufayli ishdan chiqdi.', 'The program crashed because of a null value.'],
+      ["Matnni o'zgartirib bo'lmaydi.", "The text can't be changed."],
+    ],
+    follow: [
+      { q: 'What is the difference between == and equals?', uz: "== va equals o'rtasida qanday farq bor?", start: 'The == operator compares references, while equals …' },
+      { q: 'When would you use StringBuilder?', uz: 'StringBuilder ni qachon ishlatasiz?', start: 'I use it when … because …' },
+    ],
+  },
+  17: {
+    drill: [
+      ['Men xatoni allaqachon tuzatdim.', 'I have already fixed the bug.'],
+      ['Men hali tugatmadim.', "I haven't finished yet."],
+      ['Obyekt hali ham xotirada.', 'The object is still in memory.'],
+      ['Biz endi bu klassni ishlatmaymiz.', 'We no longer use this class.'],
+      ['Siz uni tekshirib bo\'ldingizmi?', 'Have you tested it yet?'],
+      ['Men hali ham shu loyihada ishlayapman.', 'I am still working on this project.'],
+    ],
+    follow: [
+      { q: 'What does the Garbage Collector do?', uz: 'Garbage Collector nima qiladi?', start: 'It finds objects that … and …' },
+      { q: 'Can we have a memory leak in Java?', uz: "Java'da memory leak bo'lishi mumkinmi?", start: 'Yes, we can. If we still keep references to …' },
+    ],
+  },
+  18: {
+    drill: [
+      ['Ikkalasi ham foydali.', 'Both of them are useful.'],
+      ['Ularning hech biri ishlamaydi.', 'Neither of them works.'],
+      ['Interfeysdan farqli, klassda konstruktor bor.', 'Unlike an interface, a class has a constructor.'],
+      ["Massiv sodda, ro'yxat esa moslashuvchan.", 'An array is simple, while a list is flexible.'],
+      ['Ikkala klass bitta metodni ishlatadi.', 'Both classes use the same method.'],
+      ["Men ikkala usulni ham sinab ko'rdim.", 'I have tried both ways.'],
+    ],
+    follow: [
+      { q: 'When do you choose an abstract class?', uz: 'Qachon abstract klassni tanlaysiz?', start: 'I choose an abstract class when …' },
+      { q: 'Can an interface have a method with a body?', uz: "Interfeysda tanasi bor metod bo'lishi mumkinmi?", start: 'Yes, it can. It is called a default method. …' },
+    ],
+  },
+  19: {
+    drill: [
+      ["Avval ro'yxatni filtrlaymiz.", 'First, we filter the list.'],
+      ["Keyin har bir elementni o'zgartiramiz.", 'Then we change each element.'],
+      ["Oxirida natijani yig'amiz.", 'Finally, we collect the result.'],
+      ["Kod yozishdan oldin vazifani o'qiyman.", 'Before writing code, I read the task.'],
+      ['Xatoni tuzatgandan keyin kodni tekshirdim.', 'After fixing the bug, I tested the code.'],
+      ['Testlar tugamaguncha kuting.', 'Wait until the tests finish.'],
+    ],
+    follow: [
+      { q: 'What is the difference between filter and map?', uz: "filter va map o'rtasida qanday farq bor?", start: 'Filter keeps …, while map …' },
+      { q: 'When is a simple loop better than a stream?', uz: "Qachon oddiy sikl stream'dan yaxshiroq?", start: 'A loop is better when …' },
+    ],
+  },
+  20: {
+    drill: [
+      ["Vaqtim bo'lsa edi, test yozardim.", 'If I had time, I would write tests.'],
+      ["Sizning o'rningizda men logni tekshirardim.", 'If I were you, I would check the log.'],
+      ['Siz nima qilardingiz?', 'What would you do?'],
+      ["Men boshqa yechimni tanlardim.", 'I would choose another solution.'],
+      ["Lock bo'lmasa, bu xavfsiz bo'lmasdi.", "It wouldn't be safe without a lock."],
+      ["Ma'lumotni yo'qotishimiz mumkin edi.", 'We could lose data.'],
+    ],
+    follow: [
+      { q: 'What would you do if you did not know the answer at work?', uz: 'Ishda javobni bilmasangiz, nima qilardingiz?', start: 'First, I would read … If it did not help, I would ask …' },
+      { q: 'Why do we use a thread pool?', uz: 'Thread pool nega kerak?', start: 'We use a thread pool because …' },
+    ],
+  },
+  21: {
+    drill: [
+      ['Biz obyekt yaratishimiz shart emas.', "We don't have to create an object."],
+      ['U qiymat olishi shart.', 'It has to get a value.'],
+      ["Bizga uni o'zgartirishga ruxsat yo'q.", "We aren't allowed to change it."],
+      ["Kecha kodni o'zgartirishimga to'g'ri keldi.", 'I had to change the code yesterday.'],
+      ['Bu maydon klassga tegishli.', 'This field belongs to the class.'],
+      ['Test yozishimiz shartmi?', 'Do we have to write a test?'],
+    ],
+    follow: [
+      { q: 'Why is the main method static?', uz: 'Nega main metodi static?', start: "It is static because Java doesn't have to …" },
+      { q: 'Can we add elements to a final list?', uz: "final ro'yxatga element qo'sha olamizmi?", start: 'Yes, we can. Final protects the reference, not …' },
+    ],
+  },
+  22: {
+    drill: [
+      ["Set'da takror yo'q.", 'A set has no duplicates.'],
+      ['Nechta element bor?', 'How many elements are there?'],
+      ["U ko'p xotira ishlatmaydi.", "It doesn't use much memory."],
+      ['Men bir nechta xato topdim.', 'I found a few bugs.'],
+      ['Har bir element yagona.', 'Each element is unique.'],
+      ['Bizda ozgina vaqt bor.', 'We have a little time.'],
+    ],
+    follow: [
+      { q: 'What is the difference between a List and a Set?', uz: "List va Set o'rtasida qanday farq bor?", start: 'A list can have many …, while a set has no …' },
+      { q: 'Can two different objects have the same hash code?', uz: "Ikki xil obyektning hash kodi bir xil bo'lishi mumkinmi?", start: 'Yes, they can. Then they go to the same bucket, and …' },
+    ],
+  },
+  23: {
+    drill: [
+      ['Kompilyator bizni uni tutishga majbur qiladi. (make)', 'The compiler makes us catch it.'],
+      ['Loglar bizga xatolarni topishga yordam beradi.', 'Logs help us find bugs.'],
+      ["Java uni o'zgartirishimizga yo'l qo'ymaydi. (let)", "Java doesn't let us change it."],
+      ['Bu bizga tanlashga ruxsat beradi. (allow)', 'It allows us to choose.'],
+      ["Kodni ko'rsatishimga ruxsat bering. (let)", 'Let me show the code.'],
+      ['Bu metod exception tashlaydi.', 'This method throws an exception.'],
+    ],
+    follow: [
+      { q: 'What is the difference between throw and throws?', uz: "throw va throws o'rtasida qanday farq bor?", start: 'We use throw to …, while throws tells the caller that …' },
+      { q: 'Why is an empty catch block a bad idea?', uz: "Bo'sh catch bloki nega yomon?", start: 'It is bad because it lets …' },
+    ],
+  },
+  24: {
+    drill: [
+      ['Ilgari men PHP yozardim.', 'I used to write PHP.'],
+      ['Ilgari biz test yozmasdik.', "We didn't use to write tests."],
+      ['Siz ilgari jamoada ishlarmidingiz?', 'Did you use to work in a team?'],
+      ['Endi kompilyator tipni tekshiradi.', 'Now the compiler checks the type.'],
+      ['Ilgari bu kod sekin edi.', 'This code used to be slow.'],
+      ['Biz xatolarni ertaroq topamiz.', 'We find mistakes earlier.'],
+    ],
+    follow: [
+      { q: 'What is type erasure?', uz: 'Type erasure nima?', start: 'Generics are for the compiler. At runtime, …' },
+      { q: 'Why do we write Integer, not int, in a generic list?', uz: "Generic ro'yxatda nega int emas, Integer yozamiz?", start: 'Generics work only with …, so we use …' },
+    ],
+  },
+  25: {
+    drill: [
+      ["Qiymat null bo'lishi mumkin.", 'The value might be null.'],
+      ["Bu yerda xato bo'lishi mumkin.", 'There might be a bug here.'],
+      ['Bu ishlamasligi mumkin.', 'It might not work.'],
+      ["Muammo serverda bo'lsa kerak. (must)", 'The problem must be on the server.'],
+      ["Ro'yxat bo'sh bo'lishi mumkin emas.", "The list can't be empty."],
+      ["Aniq bilmayman, lekin u sekin bo'lishi mumkin.", "I'm not sure, but it might be slow."],
+    ],
+    follow: [
+      { q: 'What is the difference between orElse and orElseGet?', uz: "orElse va orElseGet o'rtasida qanday farq bor?", start: 'With orElse, Java always …, while orElseGet …' },
+      { q: 'Your app is slow today. What might be the reason?', uz: "Ilovangiz bugun sekin. Sababi nima bo'lishi mumkin?", start: "I'm not sure, but there might be … First, I would check …" },
+    ],
+  },
+  26: {
+    drill: [
+      ['Ularning qiymati bir xil.', 'They have the same value.'],
+      ['int Integer dan farq qiladi.', 'An int is different from an Integer.'],
+      ["Havola manzilga o'xshaydi.", 'A reference is like an address.'],
+      ['Metod nusxa oladi.', 'The method gets a copy.'],
+      ["Men bu kodni o'zim yozdim.", 'I wrote this code myself.'],
+      ["Biz obyektning o'zini nusxalamaymiz.", "We don't copy the object itself."],
+    ],
+    follow: [
+      { q: 'What is the difference between int and Integer?', uz: "int va Integer o'rtasida qanday farq bor?", start: 'An int is a primitive type, while an Integer is …' },
+      { q: 'Why should we compare two Integer objects with equals?', uz: 'Nega ikki Integer obyektini equals bilan solishtirish kerak?', start: 'Because they can have the same value, but …' },
+    ],
+  },
+  27: {
+    drill: [
+      ['Bizga yana bitta metod kerak.', 'We need another method.'],
+      ['Biri tez, ikkinchisi sekin. (ikkita)', 'One is fast, the other is slow.'],
+      ['Boshqa klasslar uni ishlatadi.', 'Other classes use it.'],
+      ['Qaysi biri yaxshiroq?', 'Which one is better?'],
+      ['Bitta test yiqildi, qolganlari ishladi.', 'One test failed, the others passed.'],
+      ['Yangisini ishlating. (metodni)', 'Use the new one.'],
+    ],
+    follow: [
+      { q: 'Can we override a static method?', uz: "static metodni override qilib bo'ladimi?", start: "No, we can't. A static method belongs to …" },
+      { q: 'Why do we write @Override?', uz: '@Override nega yoziladi?', start: 'It helps the compiler find mistakes. If the name is wrong, …' },
+    ],
+  },
+  28: {
+    drill: [
+      ["Men bitta qator qo'shib xatoni tuzatdim.", 'I fixed the bug by adding one line.'],
+      ['Siz buni qanday hal qildingiz?', 'How did you solve it?'],
+      ["Biz userlarni yoshi bo'yicha saralaymiz.", 'We sort users by age.'],
+      ["Kod yozib o'rganish mumkin.", 'You can learn by writing code.'],
+      ['Xatolarni topa olishimiz uchun test yozamiz. (so that)', 'We write tests so that we can find bugs.'],
+      ["Biz klassni o'zgartirmasdan saralaymiz.", 'We sort without changing the class.'],
+    ],
+    follow: [
+      { q: 'What does compareTo return?', uz: 'compareTo nima qaytaradi?', start: 'It returns a negative number if …, zero if …, and …' },
+      { q: 'How can you sort users by age and then by name?', uz: "Userlarni avval yoshi, keyin ismi bo'yicha qanday saralaysiz?", start: 'I can do it by using Comparator.comparing and …' },
+    ],
+  },
+  29: {
+    drill: [
+      ['Bu kod haddan tashqari sekin.', 'This code is too slow.'],
+      ['Bu yechim yetarlicha tez.', 'This solution is fast enough.'],
+      ["Bizda yetarli vaqt yo'q.", "We don't have enough time."],
+      ["Qadamlar haddan tashqari ko'p.", 'There are too many steps.'],
+      ["U shunchalik sekinki, men uni to'xtatdim.", 'It is so slow that I stopped it.'],
+      ["U haddan tashqari ko'p xotira ishlatadi.", 'It uses too much memory.'],
+    ],
+    follow: [
+      { q: 'What is Big O?', uz: 'Big O nima?', start: 'Big O shows how the number of steps …' },
+      { q: 'How can you find duplicates in a big list?', uz: "Katta ro'yxatdan takrorlarni qanday topasiz?", start: 'Two loops are too slow, so I would use …' },
+    ],
+  },
+  30: {
+    drill: [
+      ['Men test yozishim kerak edi.', 'I should have written a test.'],
+      ["Biz bu klassni bo'lishimiz kerak edi.", 'We should have split this class.'],
+      ["Men uni o'zgartirmasligim kerak edi.", "I shouldn't have changed it."],
+      ["Klassning bitta vazifasi bo'lishi kerak.", 'A class should have one responsibility.'],
+      ['Men nima qilishim kerak edi?', 'What should I have done?'],
+      ['Biz interfeys ishlatishimiz kerak edi.', 'We should have used an interface.'],
+    ],
+    follow: [
+      { q: 'What would you change in your old code?', uz: "Eski kodingizda nimani o'zgartirardingiz?", start: 'In my old project, I should have …' },
+      { q: 'Which principle do you use most often, and why?', uz: "Qaysi tamoyilni eng ko'p ishlatasiz va nega?", start: 'I use … most often, because …' },
+    ],
+  },
+  31: {
+    drill: [
+      ['Men dasturchiman.', 'I am a developer.'],
+      ['Bizga enum kerak.', 'We need an enum.'],
+      ["Bu ro'yxatning birinchi elementi.", 'This is the first element of the list.'],
+      ["Recordlar o'zgarmas.", 'Records are immutable.'],
+      ['Kompilyator xatoni topadi.', 'The compiler finds the mistake.'],
+      ['Men klass yaratdim. Klassda ikkita maydon bor.', 'I created a class. The class has two fields.'],
+    ],
+    follow: [
+      { q: 'Why is an enum better than a String for a status?', uz: 'Holat uchun nega enum String dan yaxshiroq?', start: 'With a String, we can write a wrong value, but with an enum …' },
+      { q: 'What is the difference between a record and a normal class?', uz: "Record va oddiy klass o'rtasida qanday farq bor?", start: 'A record is immutable, and Java creates …' },
+    ],
+  },
+  32: {
+    drill: [
+      ["Bu loyihaga bog'liq.", 'It depends on the project.'],
+      ['Menimcha, sodda kod yaxshiroq.', 'In my opinion, simple code is better.'],
+      ["Men qisqa metodlarni uzunlaridan afzal ko'raman.", 'I prefer short methods to long ones.'],
+      ["Men builder ishlatganim ma'qul. (rather)", 'I would rather use a builder.'],
+      ["Menimcha, bu yaxshi fikr emas. (think)", "I don't think it is a good idea."],
+      ['Factory obyektni tanlaydi.', 'A factory chooses the object.'],
+    ],
+    follow: [
+      { q: 'What is the problem with a Singleton?', uz: 'Singletonning muammosi nimada?', start: 'In my opinion, the main problem is …' },
+      { q: 'When would you use a Builder?', uz: 'Builder ni qachon ishlatardingiz?', start: 'It depends on how many fields … If a class has …' },
+    ],
+  },
+  33: {
+    drill: [
+      ["Server to'xtab bo'lgan edi.", 'The server had stopped.'],
+      ["Men bu xatoni oldin ko'rmagan edim.", "I hadn't seen this error before."],
+      ["Boshqa thread lockni olib bo'lgan edi.", 'The other thread had taken the lock.'],
+      ['Ular bir-birini kutyapti.', 'They are waiting for each other.'],
+      ['Hech kim davom eta olmaydi.', 'Nobody can continue.'],
+      ["Biz bir xil tartib ishlatishimiz kerak.", 'We should use the same order.'],
+    ],
+    follow: [
+      { q: 'What is the difference between volatile and synchronized?', uz: "volatile va synchronized o'rtasida qanday farq bor?", start: 'With volatile, all threads see …, while synchronized lets …' },
+      { q: 'Tell me about a bug that was difficult to find.', uz: "Topish qiyin bo'lgan xato haqida gapirib bering.", start: 'One day our app stopped. When I checked the log, I saw that … had …' },
+    ],
+  },
+  34: {
+    drill: [
+      ["Tayyor bo'lishi bilan sizga aytaman.", 'As soon as it is ready, I will tell you.'],
+      ["Biz u tugaguncha kutamiz.", 'We will wait until it ends.'],
+      ["Vazifa tugaganda natijani ko'rsatamiz.", 'When the task ends, we will show the result.'],
+      ['Ikkala vazifa bir vaqtda boshlanadi.', 'Both tasks start at the same time.'],
+      ['Ularni birma-bir chaqirmang.', "Don't call them one by one."],
+      ["Agar u ishlamasa, biz Guest qaytaramiz.", "If it doesn't work, we will return Guest."],
+    ],
+    follow: [
+      { q: 'What happens if one of the tasks fails?', uz: "Vazifalardan biri xato bilan tugasa nima bo'ladi?", start: 'If a task fails, join will throw …, so we use …' },
+      { q: 'What is the difference between thenApply and thenCombine?', uz: "thenApply va thenCombine o'rtasida qanday farq bor?", start: 'We use thenApply to change one result, while thenCombine …' },
+    ],
+  },
+  35: {
+    drill: [
+      ['Interview dushanba kuni.', 'The interview is on Monday.'],
+      ['Uchrashuv soat 9 da.', 'The meeting is at 9.'],
+      ['Men uni ikki kun oldin tuzatdim.', 'I fixed it two days ago.'],
+      ['Uni jumagacha tugatishimiz shart.', 'We have to finish it by Friday.'],
+      ['U ikki soatdan keyin tugaydi.', 'It will end in two hours.'],
+      ['Men soat 6 gacha ishlayman.', 'I work until 6.'],
+    ],
+    follow: [
+      { q: 'Why do we save time in UTC?', uz: 'Nega vaqtni UTC da saqlaymiz?', start: 'Because users can be in different time zones. …' },
+      { q: 'When can you start this job?', uz: 'Bu ishni qachon boshlay olasiz?', start: 'I can start on … / in … weeks, because …' },
+    ],
+  },
 }

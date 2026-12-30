@@ -4,7 +4,7 @@ import { DAYS } from '@/content/days/index.js'
 const KEY = 'english-java:v1'
 export const PASS = 0.8
 
-// Mini interview'lar ham shu yerda: kaliti i5, i10, i15, faqat spoke ishlatiladi.
+// Mini interview'lar ham shu yerda: kaliti i5, i10, …, faqat spoke ishlatiladi.
 // { [day]: { ex: { [id]: true }, quiz: eng yaxshi ball, spoke: true } }
 const state = reactive(readGuest())
 let cloud = null // akkauntga kirilganda: { save, receive }
