@@ -491,4 +491,74 @@ export const SPEAKING = {
       { q: 'When can you start this job?', uz: 'Bu ishni qachon boshlay olasiz?', start: 'I can start on … / in … weeks, because …' },
     ],
   },
+  36: {
+    drill: [
+      ['Spring Boot serverni sozlab beradi.', 'Spring Boot sets up a server.'],
+      ['Men xatoni qidiryapman.', 'I am looking for the bug.'],
+      ["Uni o'chiring. (turn)", 'Turn it off.'],
+      ['Men sababini bilib oldim.', 'I found out the reason.'],
+      ['Spring obyektlarni yaratadi.', 'Spring creates the objects.'],
+      ['Men uni kecha sozladim.', 'I set it up yesterday.'],
+    ],
+    follow: [
+      { q: 'What is a bean?', uz: 'Bean nima?', start: 'A bean is an object that …' },
+      { q: 'Why is constructor injection better?', uz: 'Nega constructor injection yaxshiroq?', start: 'It is better because the field can be final, and in tests …' },
+    ],
+  },
+  37: {
+    drill: [
+      ["Klient serverdan ma'lumot so'raydi. (qaytarishni)", 'The client asks the server to return data.'],
+      ['U mendan kodni tekshirishni so\'radi. (he)', 'He asked me to check the code.'],
+      ['Men sizdan buni tekshirishingizni xohlayman.', 'I want you to check it.'],
+      ['U menga API tayyorligini aytdi. (she)', 'She told me that the API was ready.'],
+      ["U menga uni o'zgartirmaslikni aytdi. (he)", 'He told me not to change it.'],
+      ["So'rov noto'g'ri.", 'The request is wrong.'],
+    ],
+    follow: [
+      { q: 'What is the difference between PUT and POST?', uz: "PUT va POST o'rtasida qanday farq bor?", start: 'POST asks the server to create …, while PUT asks it to …' },
+      { q: 'What does your API return if there is no such user?', uz: "Bunday user bo'lmasa, API nima qaytaradi?", start: 'It returns 404. This code tells the client that …' },
+    ],
+  },
+  38: {
+    drill: [
+      ['Men API uchun javobgarman.', 'I am responsible for the API.'],
+      ["U ro'yxatga o'xshaydi.", 'It is similar to a list.'],
+      ['Men SQL ni yaxshi bilaman.', 'I am good at SQL.'],
+      ["Men Spring'ni o'rganishga qiziqaman.", 'I am interested in learning Spring.'],
+      ["Bu klass jadvalga bog'langan.", 'This class is connected to a table.'],
+      ['Hibernate JPA ga asoslangan.', 'Hibernate is based on JPA.'],
+    ],
+    follow: [
+      { q: 'What is the difference between JPA and Hibernate?', uz: "JPA va Hibernate o'rtasida qanday farq bor?", start: 'JPA is a standard, while Hibernate is …' },
+      { q: 'What is the N plus one problem?', uz: 'N+1 muammosi nima?', start: 'It happens when we read a list with one query, and then …' },
+    ],
+  },
+  39: {
+    drill: [
+      ["Agar test yozganimda, xatoni topgan bo'lardim.", 'If I had written a test, I would have found the bug.'],
+      ["Bu sodir bo'lmasdi. (o'tgan)", "This wouldn't have happened."],
+      ['Siz nima qilgan bo\'lardingiz?', 'What would you have done?'],
+      ["Biz ma'lumotni yo'qotishimiz mumkin edi. (o'tgan)", 'We could have lost data.'],
+      ["Hammasi ishlaydi yoki hech biri ishlamaydi.", 'All of them work, or none of them works.'],
+      ['Spring rollback qiladi.', 'Spring makes a rollback.'],
+    ],
+    follow: [
+      { q: 'Does Spring make a rollback for every exception?', uz: 'Spring har qanday exception uchun rollback qiladimi?', start: "No, it doesn't. By default, it works only for …" },
+      { q: 'Tell me about a mistake at work. What would have helped?', uz: 'Ishdagi bir xato haqida gapiring. Nima yordam bergan bo\'lardi?', start: 'Once I … If I had …, I would have …' },
+    ],
+  },
+  40: {
+    drill: [
+      ['Bu qanday ishlashini ayta olasizmi?', 'Could you tell me how it works?'],
+      ['Men u qayerdaligini bilmayman.', "I don't know where it is."],
+      ["Test narx to'g'riligini tekshiradi.", 'The test checks if the price is right.'],
+      ['Men test nega yiqilganini bilmoqchiman.', 'I want to know why the test failed.'],
+      ['U tayyormi, bilasizmi?', 'Do you know if it is ready?'],
+      ['Jamoangizda necha kishi borligini ayta olasizmi?', 'Could you tell me how many people are in your team?'],
+    ],
+    follow: [
+      { q: 'What is the difference between a unit test and an integration test?', uz: "Unit test va integration test o'rtasida qanday farq bor?", start: 'A unit test checks if one class …, while an integration test checks how …' },
+      { q: 'Do you have any questions for us?', uz: 'Bizga savollaringiz bormi?', start: 'Yes, I do. Could you tell me …?' },
+    ],
+  },
 }

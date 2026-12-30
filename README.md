@@ -15,7 +15,7 @@ Lokal ishda login uchun `.env.example` ni `.env.local` ga ko'chirib, Firebase so
 
 ## Yangi dars qo'shish
 
-`src/content/days/` ichida `day36.js` yarating (tuzilishi oldingi darslardagidek) va uni `src/content/days/index.js` ga qo'shing. Gapirish mashqlari (tez javob va qo'shimcha savollar) `src/content/speaking.js` da, kun raqami bo'yicha.
+`src/content/days/` ichida `day41.js` yarating (tuzilishi oldingi darslardagidek) va uni `src/content/days/index.js` ga qo'shing. Gapirish mashqlari (tez javob va qo'shimcha savollar) `src/content/speaking.js` da, kun raqami bo'yicha.
 
 Har 5-kundan keyin mini interview o'zi paydo bo'ladi. Uning ovoz yozuvlari faqat qurilmaning o'zida (IndexedDB) turadi.
 

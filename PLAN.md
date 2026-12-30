@@ -2,7 +2,7 @@
 
 **Asosiy maqsad:** inglizcha erkinroq gapirib, Java/Spring backend interview'dan o'tish.
 **Usul:** har kuni bitta ingliz tili mavzusi. Java darsi ham shu grammatikada yoziladi, shunda bitta matn ikkalasini o'rgatadi.
-**Hajm:** kuniga 1 soat. 35 ta dars tayyor, keyingilari natijaga qarab yoziladi.
+**Hajm:** kuniga 1 soat. 40 ta dars tayyor, keyingilari natijaga qarab yoziladi.
 
 ## Bitta dars (1 soat)
 
@@ -65,9 +65,14 @@
 | 33 | Past Perfect (had + V3) | `volatile` va deadlock | What is a deadlock, and how can you avoid it? |
 | 34 | as soon as / when / until / by the time | `CompletableFuture` | What is CompletableFuture, and why do we use it? |
 | 35 | in / on / at / by / until / ago | `java.time` | How do you work with dates and time in Java? |
+| 36 | Phrasal verbs: set up / look for / find out / turn off | Spring Boot: birinchi ilova, bean | What is Spring Boot, and how is it different from Spring? |
+| 37 | ask / tell / want + kimdir + to, say that | REST API, controller | What is a REST API, and how do you create one in Spring? |
+| 38 | responsible for / similar to / based on | Spring Data JPA | What is JPA, and how do you use it in Spring? |
+| 39 | Uchinchi shart (if had … would have) | `@Transactional` | What does @Transactional do, and when do you use it? |
+| 40 | Bilvosita savollar, if / whether | Test: JUnit, Mockito, `@WebMvcTest` | How do you test a Spring Boot application? |
 
 ## Keyin
 
-Darslar o'tilgach, qaraymiz: qaysi mashqlar qiyin bo'ldi, matn osonmi yoki qiyinmi, 1 soatga sig'dimi. Davomi shunga qarab yoziladi: Spring Boot (birinchi ilova, REST controller, JPA, tranzaksiya, test yozish).
+Darslar o'tilgach, qaraymiz: qaysi mashqlar qiyin bo'ldi, matn osonmi yoki qiyinmi, 1 soatga sig'dimi. Davomi shunga qarab yoziladi: Spring Security va JWT, xatolarni markazdan boshqarish (`@RestControllerAdvice`), profillar va konfiguratsiya, kesh, Docker bilan ishga tushirish.
 
 Progress Google akkauntda saqlanadi. SQL uchun SQL Expert sayti ishlatiladi. Java kodini saytning o'zida ishga tushirish hozircha yo'q.

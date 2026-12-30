@@ -33,6 +33,11 @@ import day32 from './day32.js'
 import day33 from './day33.js'
 import day34 from './day34.js'
 import day35 from './day35.js'
+import day36 from './day36.js'
+import day37 from './day37.js'
+import day38 from './day38.js'
+import day39 from './day39.js'
+import day40 from './day40.js'
 
 export const DAYS = [
   day01, day02, day03, day04, day05,
@@ -42,5 +47,6 @@ export const DAYS = [
   day21, day22, day23, day24, day25,
   day26, day27, day28, day29, day30,
   day31, day32, day33, day34, day35,
+  day36, day37, day38, day39, day40,
 ]
 export const getDay = (n) => DAYS.find((d) => d.day === n)
